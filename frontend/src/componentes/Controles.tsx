@@ -20,7 +20,7 @@ type Props = {
 
 // Alvos de toque de 44 px (min-h-11 e min-w-11).
 const botao =
-  "inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg bg-secundaria px-3 py-2 font-medium text-white transition hover:bg-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:cursor-default disabled:opacity-40";
+  "inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full border border-gray-300 bg-white px-3 py-2 font-medium text-primaria transition hover:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:cursor-default disabled:opacity-40";
 
 /** Teclas que já fazem outra coisa onde o foco está: digitar código, escolher numa lista, responder um palpite. */
 function teclaDeOutroLugar(alvo: EventTarget | null) {
@@ -49,7 +49,7 @@ export function Controles({ passo, total, fim, volta, irPara, tocando = false, a
   const ultimo = passo === total - 1;
   const deTotal = alcance === undefined ? ` de ${total}` : "";
   return (
-    <div className="flex flex-col gap-1 rounded-xl bg-white p-2 shadow-sm sm:gap-2 sm:p-3">
+    <div className="flex flex-col gap-1 rounded-xl bg-white p-2 border border-linha sm:gap-2 sm:p-3">
       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <button className={botao} onClick={() => irPara(0)} disabled={passo === 0} aria-label="Primeiro passo">
           ⏮
@@ -84,7 +84,7 @@ export function Controles({ passo, total, fim, volta, irPara, tocando = false, a
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2 text-sm text-gray-700">
           {volta && (
             <span
-              className="rounded-full border-2 border-secundaria bg-blue-50 px-3 py-0.5 font-semibold text-primaria"
+              className="rounded-full bg-suave px-3 py-0.5 font-semibold text-primaria"
               aria-label={`${textoDaVolta(volta)}, no laço da linha ${volta.linha}`}
               title={`Laço da linha ${volta.linha}`}
             >

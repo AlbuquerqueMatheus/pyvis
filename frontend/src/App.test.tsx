@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
@@ -30,6 +30,26 @@ function pythonFalso(opcoes: { travar?: boolean } = {}) {
   };
   return { criar, pedidos };
 }
+
+// O uso livre mora em #/livre; o endereço vazio abre a tela inicial.
+beforeEach(() => window.history.replaceState(null, "", "/#/livre"));
+afterEach(() => window.history.replaceState(null, "", "/"));
+
+describe("tela inicial", () => {
+  it("tem uma frase, o botão para programar e o caminho do Praticar; não carrega o Python", () => {
+    window.history.replaceState(null, "", "/");
+    const python = pythonFalso();
+    render(<App criarCanal={python.criar} />);
+    expect(screen.getByRole("heading", { level: 1, name: "Veja o Python pensar." })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Começar a programar" })).toHaveAttribute("href", "#/livre");
+    expect(screen.getByRole("link", { name: /Praticar com exercícios/ })).toHaveAttribute("href", "#/praticar");
+    expect(screen.getByRole("link", { name: "Para professores" })).toHaveAttribute("href", "#/criar");
+    expect(screen.getByRole("link", { name: "Para pais e responsáveis" })).toHaveAttribute("href", "#/pais");
+    expect(screen.getByLabelText("Abrir atividade de um arquivo")).toBeInTheDocument();
+    expect(document.title).toBe("PyVis");
+    expect(python.pedidos).toEqual([]);
+  });
+});
 
 /** A página abre no Prever; os testes do Assistir trocam o modo antes de executar. */
 function escolherAssistir() {

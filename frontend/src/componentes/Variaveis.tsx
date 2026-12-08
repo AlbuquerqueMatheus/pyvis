@@ -31,7 +31,7 @@ function Antigo({ valor }: { valor: Valor }) {
 }
 
 function Etiqueta({ children }: { children: string }) {
-  return <span className="rounded bg-amber-100 px-1 text-[0.7rem] font-semibold uppercase tracking-wide text-amber-900">{children}</span>;
+  return <span className="rounded bg-destaque-claro px-1 text-[0.7rem] font-semibold uppercase tracking-wide text-primaria">{children}</span>;
 }
 
 const MOLA = { type: "spring", stiffness: 400, damping: 20 } as const;
@@ -44,7 +44,8 @@ function Caixa({ valor, destaque, animar }: { valor: Valor; destaque: boolean; a
       animate={{ scale: 1 }}
       transition={MOLA}
       className={`min-w-12 rounded-lg border-2 px-3 py-1.5 text-center font-mono ${
-        destaque ? "border-destaque bg-amber-50" : "border-gray-300 bg-white"
+        // A sombra dura dá às caixas um pouco do volume dos cubos da tela inicial.
+        destaque ? "border-destaque bg-destaque-claro shadow-[3px_3px_0_0_var(--color-destaque)]" : "border-gray-300 bg-white shadow-[3px_3px_0_0_var(--color-gray-200)]"
       }`}
     >
       {texto(valor)}
@@ -55,7 +56,7 @@ function Caixa({ valor, destaque, animar }: { valor: Valor; destaque: boolean; a
 /** O valor depois da linha, escondido enquanto o palpite sobre ele está aberto. */
 function CaixaOculta() {
   return (
-    <div className="min-w-12 rounded-lg border-2 border-dashed border-secundaria bg-blue-50 px-3 py-1.5 text-center font-mono font-bold text-secundaria">
+    <div className="min-w-12 rounded-lg border-2 border-dashed border-secundaria bg-suave px-3 py-1.5 text-center font-mono font-bold text-secundaria">
       <span aria-hidden="true">?</span>
       <span className="sr-only">valor depois desta linha: é o seu palpite</span>
     </div>

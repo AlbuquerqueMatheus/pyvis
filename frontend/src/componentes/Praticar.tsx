@@ -21,14 +21,15 @@ const FORMATOS: Opcao<Formato>[] = [
 ];
 
 const botaoPrimario =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg bg-primaria px-4 py-2 font-semibold text-white transition hover:bg-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-primaria px-5 py-2 font-semibold text-white transition hover:bg-gray-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-40";
 const botaoSecundario =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border-2 border-gray-300 bg-white px-4 py-2 font-semibold text-gray-800 transition hover:border-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-gray-300 bg-white px-5 py-2 font-semibold text-gray-800 transition hover:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-40";
 const botaoDeTexto =
   "inline-flex min-h-11 items-center rounded px-1 text-sm font-semibold text-secundaria underline decoration-2 underline-offset-2 hover:text-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 const cartao =
-  "flex min-h-11 cursor-pointer flex-col justify-center gap-0.5 rounded-xl border-2 border-gray-300 bg-white px-3 py-2 text-primaria transition hover:border-secundaria has-[:checked]:border-primaria has-[:checked]:bg-primaria has-[:checked]:text-white has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-destaque";
-const titulo2 = "text-xl font-bold text-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
+  "flex min-h-11 cursor-pointer flex-col justify-center gap-0.5 rounded-xl border-2 border-gray-200 bg-white px-3 py-2 text-primaria transition hover:border-secundaria has-[:checked]:border-primaria has-[:checked]:bg-primaria has-[:checked]:text-white has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-destaque";
+// O tamanho vai em cada título: duas classes de tamanho juntas não dizem qual vence.
+const titulo2 = "font-bold text-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 
 /** Uma série: o tema, o nível e a semente decidem os exercícios (o mesmo link, a mesma série para a turma). */
 type Serie = { tema: TemaDePraticar; nivel: NivelDePraticar; semente: number; formato: Formato; familia?: string };
@@ -148,7 +149,7 @@ function LinkDaSerie({ serie, reproducao }: { serie: Serie; reproducao: "mesma" 
           value={link}
           aria-label="Link desta série"
           onFocus={(e) => e.currentTarget.select()}
-          className="min-h-11 w-full rounded-lg border-2 border-gray-300 bg-gray-50 px-2 font-mono text-sm"
+          className="min-h-11 w-full rounded-lg border border-gray-300 bg-gray-50 px-2 font-mono text-sm"
         />
       )}
     </div>
@@ -350,7 +351,7 @@ export function Praticar({ pedido, criarCanal }: { pedido: PedidoDePraticar; cri
   if (!catalogo) {
     conteudo = (
       <main className="mx-auto max-w-xl p-4">
-        <p aria-live="polite" className="rounded-xl bg-white p-4 shadow-sm">
+        <p aria-live="polite" className="rounded-xl bg-white p-4 border border-linha">
           {falhaNoCatalogo || motor.estado === "falhou" ? "Não deu para abrir os exercícios. Recarregue a página." : "Preparando..."}
         </p>
       </main>
@@ -359,12 +360,12 @@ export function Praticar({ pedido, criarCanal }: { pedido: PedidoDePraticar; cri
     const temaEscolhido = catalogo.temas.find((t) => t.id === tema) ?? catalogo.temas[0];
     const nivelEscolhido = temaEscolhido?.niveis.find((n) => n.nivel === nivel) ?? temaEscolhido?.niveis[0];
     conteudo = (
-      <main className="mx-auto flex max-w-3xl flex-col gap-5 p-4">
+      <main className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8 sm:py-12">
         <div>
-          <h2 ref={titulo} tabIndex={-1} className={`${titulo2} text-2xl`}>
+          <h2 ref={titulo} tabIndex={-1} className={`${titulo2} text-3xl tracking-tight sm:text-4xl`}>
             Praticar
           </h2>
-          <p className="mt-1 text-gray-800">Programas curtos para você dar palpites. Escolha o tema e comece.</p>
+          <p className="mt-2 text-lg text-gray-600">Programas curtos para você dar palpites. Escolha o tema e comece.</p>
         </div>
         {temaEscolhido && nivelEscolhido ? (
           <>
@@ -392,14 +393,14 @@ export function Praticar({ pedido, criarCanal }: { pedido: PedidoDePraticar; cri
             </button>
           </>
         ) : (
-          <p className="rounded-xl bg-white p-4 shadow-sm">Ainda não há exercícios por aqui.</p>
+          <p className="rounded-xl bg-white p-4 border border-linha">Ainda não há exercícios por aqui.</p>
         )}
       </main>
     );
   } else if (fase.tipo === "montando") {
     conteudo = (
       <main className="mx-auto max-w-xl p-4">
-        <p aria-live="polite" className="rounded-xl bg-white p-4 shadow-sm">
+        <p aria-live="polite" className="rounded-xl bg-white p-4 border border-linha">
           Preparando...
         </p>
       </main>
@@ -408,8 +409,8 @@ export function Praticar({ pedido, criarCanal }: { pedido: PedidoDePraticar; cri
     const fim = fase.tipo === "fim";
     conteudo = (
       <main className="mx-auto flex max-w-xl flex-col gap-4 p-4">
-        <div className="rounded-xl bg-white p-4 shadow-sm" role={fim ? undefined : "status"}>
-          <h2 ref={titulo} tabIndex={-1} className={titulo2}>
+        <div className="rounded-xl bg-white p-4 border border-linha" role={fim ? undefined : "status"}>
+          <h2 ref={titulo} tabIndex={-1} className={`${titulo2} text-xl`}>
             {fim ? "Por hoje é isso." : TEXTOS_SEM_SERIE[fase.motivo][0]}
           </h2>
           <p className="mt-1 text-gray-800">{fim ? "Quer praticar mais? Você escolhe." : TEXTOS_SEM_SERIE[fase.motivo][1]}</p>
@@ -451,7 +452,7 @@ export function Praticar({ pedido, criarCanal }: { pedido: PedidoDePraticar; cri
     conteudo = (
       <main>
         <div className="mx-auto max-w-7xl px-4 pt-4">
-          <nav aria-label="Exercícios da série" className="flex flex-col gap-2 rounded-xl bg-white p-3 shadow-sm">
+          <nav aria-label="Exercícios da série" className="flex flex-col gap-2 rounded-xl bg-white p-3 border border-linha">
             <div className="flex flex-wrap items-center gap-2">
               <h2 ref={titulo} tabIndex={-1} className={`${titulo2} text-lg`}>
                 Exercício {fase.indice + 1} de {fase.itens.length}
@@ -482,7 +483,7 @@ export function Praticar({ pedido, criarCanal }: { pedido: PedidoDePraticar; cri
           <Palco key={atual.chave} motor={motor} codigo={pronto.dados.codigo} entradas={pronto.dados.entradas.join("\n")} modo="prever" formato={serie?.formato ?? "alternativas"} />
         ) : (
           <div className="mx-auto max-w-7xl px-4 pt-4">
-            <p aria-live="polite" className="rounded-xl bg-white p-4 shadow-sm">
+            <p aria-live="polite" className="rounded-xl bg-white p-4 border border-linha">
               {pronto ? "Este exercício não abriu. Tente outro." : "Preparando o exercício..."}
             </p>
           </div>

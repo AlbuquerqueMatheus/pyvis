@@ -31,9 +31,9 @@ type Props = {
 };
 
 const botaoPrimario =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg bg-primaria px-4 py-2 font-semibold text-white transition hover:bg-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:cursor-default disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-primaria px-5 py-2 font-semibold text-white transition hover:bg-gray-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:cursor-default disabled:opacity-40";
 const botaoSecundario =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border-2 border-gray-300 bg-white px-4 py-2 font-semibold text-gray-800 transition hover:border-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-gray-300 bg-white px-5 py-2 font-semibold text-gray-800 transition hover:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 
 function campoDeTexto(alvo: EventTarget) {
   return alvo instanceof HTMLElement && (alvo.tagName === "TEXTAREA" || (alvo.tagName === "INPUT" && (alvo as HTMLInputElement).type !== "radio"));
@@ -145,7 +145,7 @@ export function BalaoPrevisao(props: Props) {
                 <label
                   key={alternativa.id}
                   className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 px-2.5 py-1.5 transition has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-destaque ${
-                    marcada ? "border-primaria bg-blue-50" : "border-gray-300 bg-white hover:border-secundaria"
+                    marcada ? "border-primaria bg-suave" : "border-gray-300 bg-white hover:border-secundaria"
                   }`}
                 >
                   <input
@@ -179,7 +179,7 @@ export function BalaoPrevisao(props: Props) {
 
       <div role="status" aria-live="polite" className="empty:hidden">
         {respondendo && aviso && (
-          <p className="mt-2 rounded-lg bg-amber-50 px-2 py-1 text-amber-950">
+          <p className="mt-2 rounded-lg bg-destaque-claro px-2 py-1 text-primaria">
             <span aria-hidden="true">⚠ </span>
             {aviso}
           </p>
@@ -247,11 +247,11 @@ function RespostaLivre({ ponto, inicial, rascunho, aoMudarRascunho, aoResponder,
   const vazio = texto.trim() === "";
   const mudar = (novo: string) => aoMudarRascunho({ ...rascunho, texto: novo });
   const id = `${base}-livre`;
-  const campo = "mt-1 w-full rounded-lg border-2 border-gray-300 px-2 py-1.5 font-mono focus-visible:border-secundaria focus-visible:outline-3 focus-visible:outline-destaque";
+  const campo = "mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 font-mono focus-visible:border-secundaria focus-visible:outline-3 focus-visible:outline-destaque";
 
   if (ponto.tipo === "valor") {
     const botao =
-      "flex min-h-14 flex-col items-center justify-center rounded-lg border-2 border-primaria bg-white px-2 py-1 text-primaria transition hover:bg-blue-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:cursor-default disabled:opacity-40";
+      "flex min-h-14 flex-col items-center justify-center rounded-lg border-2 border-primaria bg-white px-2 py-1 text-primaria transition hover:bg-suave focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:cursor-default disabled:opacity-40";
     return (
       <div className="mt-2">
         <label htmlFor={id} className="text-sm font-semibold">

@@ -58,8 +58,8 @@ export function PainelDetetive({ ponto, correcao, camadas, oferecerMeMostra, des
     3: feedback?.resolvido ?? (ponto.alvo.comando === null ? "Veja a tela no fim do programa." : "Veja o passo com o resultado."),
   };
   return (
-    <section aria-label="Detetive" className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3">
-      <p className="mb-1 text-xs font-bold uppercase tracking-wide text-amber-900">
+    <section aria-label="Detetive" className="mt-3 rounded-lg border border-destaque/40 bg-destaque-claro p-3">
+      <p className="mb-1 text-xs font-bold uppercase tracking-wide text-primaria">
         <span aria-hidden="true">🔎 </span>Detetive
       </p>
       {feedback ? (
@@ -93,7 +93,7 @@ export function PainelDetetive({ ponto, correcao, camadas, oferecerMeMostra, des
                   ? "border-primaria bg-primaria text-white hover:bg-secundaria"
                   : aberta
                     ? "border-secundaria bg-white text-primaria"
-                    : "border-amber-400 bg-white text-amber-950 hover:border-secundaria"
+                    : "border-destaque/50 bg-white text-primaria hover:border-secundaria"
               }`}
             >
               <span aria-hidden="true">{icone}</span>

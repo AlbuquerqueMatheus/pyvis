@@ -1,5 +1,6 @@
 // As telas do PyVis, escolhidas pelo fragmento da URL (nada vai a um servidor):
-//   (vazio)      uso livre
+//   (vazio)      tela inicial
+//   #/livre      uso livre (o aluno escreve e roda o próprio programa)
 //   #/criar      o professor monta uma atividade
 //   #/pais       página para pais e responsáveis
 //   #/praticar   exercícios gerados por tema (#/praticar?t=variaveis&n=1&s=123&p=a abre uma série)
@@ -10,6 +11,7 @@ import type { AtividadeLink, Formato, NivelDePraticar } from "./motor/tipos";
 import { lerAtividade } from "./sala/link";
 
 export type Rota =
+  | { tela: "inicio" }
   | { tela: "livre" }
   | { tela: "criar" }
   | { tela: "pais" }
@@ -61,6 +63,7 @@ export function fragmentoDePraticar(pedido: PedidoDePraticar): string {
 
 export function lerRota(hash: string): Rota {
   const fragmento = hash.replace(/^#/, "");
+  if (fragmento === "/livre") return { tela: "livre" };
   if (fragmento === "/criar") return { tela: "criar" };
   if (fragmento === "/pais") return { tela: "pais" };
   if (fragmento === "/praticar") return { tela: "praticar", pedido: {} };
@@ -68,7 +71,7 @@ export function lerRota(hash: string): Rota {
   const lido = lerAtividade(fragmento);
   if (lido.tipo === "atividade") return { tela: "atividade", atividade: lido.atividade, fragmento };
   if (lido.tipo === "invalida") return { tela: "link_invalido", motivo: lido.motivo };
-  return { tela: "livre" };
+  return { tela: "inicio" };
 }
 
 /**

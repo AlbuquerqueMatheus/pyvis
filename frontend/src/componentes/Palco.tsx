@@ -135,7 +135,7 @@ function TrechoAtual({ codigo, cena }: { codigo: string; cena: CenaDoEditor }) {
   const linhas = codigo.split("\n").slice(faixa[0] - 1, faixa[1]);
   const erro = cena.atual === null;
   return (
-    <div className="overflow-x-auto rounded-xl bg-white p-2 shadow-sm" aria-label={`Linha ${faixa[0]} do código`}>
+    <div className="overflow-x-auto rounded-xl bg-white p-2 border border-linha" aria-label={`Linha ${faixa[0]} do código`}>
       {linhas.map((linha, n) => (
         <div key={n} className={`flex gap-3 whitespace-pre px-2 font-mono ${erro ? "cm-linha-erro" : "cm-linha-atual"}`}>
           <span aria-hidden="true" className="select-none text-gray-500">
@@ -446,12 +446,12 @@ export function Palco({ motor, codigo, aoMudarCodigo, entradas, aoMudarEntradas,
   );
   const narrador = emPassos && <Narracao passo={passo} revelacao={revelacao} movimento={estado.movimento} />;
   const caixinhas = (
-    <div className="rounded-xl bg-white p-4 shadow-sm">
+    <div className="rounded-xl bg-white p-4 border border-linha">
       <h2 className="mb-3 font-bold text-primaria">Variáveis</h2>
       {retornos.length > 0 && (
         <ul className="mb-3 flex flex-col items-start gap-1">
           {retornos.map((retorno) => (
-            <li key={retorno.quadro} className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-blue-50 px-2 py-1 text-sm">
+            <li key={retorno.quadro} className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-suave px-2 py-1 text-sm">
               <span aria-hidden="true">↩</span>
               <span className="font-mono font-semibold">{retorno.funcao}</span> devolveu{" "}
               <span className="font-mono font-semibold">{texto(retorno.valor)}</span>
@@ -506,7 +506,7 @@ export function Palco({ motor, codigo, aoMudarCodigo, entradas, aoMudarEntradas,
               aria-selected={aba === nome}
               aria-controls={`${ids}-painel-${nome}`}
               onClick={() => setAba(nome)}
-              className={`min-h-11 flex-1 rounded-lg border-2 px-3 font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque ${
+              className={`min-h-11 flex-1 rounded-full border px-3 font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque ${
                 aba === nome ? "border-primaria bg-primaria text-white" : "border-gray-300 bg-white text-primaria"
               }`}
             >
@@ -535,7 +535,7 @@ export function Palco({ motor, codigo, aoMudarCodigo, entradas, aoMudarEntradas,
           />
 
           {(aoMudarEntradas || entradas) && (
-            <details className="rounded-xl bg-white p-3 shadow-sm" open={entradasAbertas} onToggle={(e) => setEntradasAbertas(e.currentTarget.open)}>
+            <details className="rounded-xl bg-white p-3 border border-linha" open={entradasAbertas} onToggle={(e) => setEntradasAbertas(e.currentTarget.open)}>
               <summary className="min-h-11 cursor-pointer content-center font-semibold">Respostas para o input() (uma por linha)</summary>
               <p id={`${ids}-aviso-entradas`} className="mt-1 text-sm text-gray-700">
                 ⚠ Não use seu nome de verdade.
@@ -560,7 +560,7 @@ export function Palco({ motor, codigo, aoMudarCodigo, entradas, aoMudarEntradas,
             <button
               onClick={executar}
               disabled={motor.estado !== "pronto" || preparando}
-              className="min-h-11 rounded-xl bg-green-700 px-4 py-3 text-lg font-bold text-white shadow transition hover:bg-green-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-50"
+              className="min-h-12 rounded-full bg-destaque px-6 py-3 text-lg font-bold text-primaria transition hover:bg-primaria hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-50"
             >
               {ocupado ? "Executando..." : "▶ Executar"}
             </button>
@@ -584,12 +584,12 @@ export function Palco({ motor, codigo, aoMudarCodigo, entradas, aoMudarEntradas,
           {erroVisivel && <CaixaErro erro={erroVisivel} />}
           {!caixinhasAntes && caixinhas}
 
-          <div className="rounded-xl bg-gray-900 p-4 shadow-sm">
-            <h2 className="mb-2 text-xs uppercase tracking-wider text-gray-300">Saída</h2>
-            <pre className="min-h-16 whitespace-pre-wrap break-words font-mono text-green-300">
+          <div className="rounded-xl border border-linha bg-white p-4">
+            <h2 className="mb-2 font-sans text-xs font-semibold uppercase tracking-wider text-gray-500">Saída</h2>
+            <pre className="min-h-16 whitespace-pre-wrap break-words font-mono text-primaria">
               {saida}
               {saidaPendente && (
-                <span className="inline-block rounded border-2 border-dashed border-green-300 px-2">
+                <span className="inline-block rounded border-2 border-dashed border-destaque px-2">
                   <span aria-hidden="true">?</span>
                   <span className="sr-only">o que aparece aqui é o seu palpite</span>
                 </span>
@@ -600,7 +600,7 @@ export function Palco({ motor, codigo, aoMudarCodigo, entradas, aoMudarEntradas,
       </div>
 
       {!telaGrande && controles && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-fundo/95 p-2 shadow-[0_-2px_8px_rgb(0_0_0/0.08)]">{controles}</div>
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-linha bg-fundo/95 p-2">{controles}</div>
       )}
     </div>
   );

@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Abra o endereço que aparecer no terminal (normalmente http://localhost:5173). O Python do navegador (Pyodide, cerca de 10 MB) é servido pelo próprio site e fica em cache depois da primeira vez.
+Abra o endereço que aparecer no terminal (normalmente http://localhost:5173). A primeira tela é a tela inicial; o botão "Começar a programar" abre o editor (`#/livre`). O Python do navegador (Pyodide, cerca de 10 MB) é servido pelo próprio site e fica em cache depois da primeira vez.
 
 Para gerar a versão de publicação: `npm run build` (o resultado fica em `frontend/dist/`).
 
@@ -36,6 +36,8 @@ O GitHub roda esses testes e o build da interface a cada pull request.
 | `frontend/` | A interface em React + TypeScript: editor (CodeMirror), caixinhas animadas (Motion), estilos (Tailwind). |
 | `frontend/src/motor/` | O worker que carrega o Pyodide e o motor Python fora da tela principal. |
 | `frontend/src/exemplos.ts` | Os programas de exemplo do menu. |
+| `frontend/src/index.css` | As cores, as fontes e os espaços do site. Há uma só cor de destaque (laranja), usada para onde o Python está agora e para a ação principal de cada tela. |
+| `frontend/scripts/gerar_ilustracao.py` | Gera a ilustração isométrica da tela inicial (`IlustracaoIsometrica.tsx`). |
 
 ## Como funciona
 

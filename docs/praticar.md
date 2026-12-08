@@ -4,7 +4,7 @@ Este documento explica a área Praticar para quem mantém o PyVis: o que ela faz
 
 ## O que a área faz
 
-O aluno abre `#/praticar` (o link "Praticar" é o primeiro do menu "Outras páginas"), escolhe um tema (Variáveis, Condições ou Laços), o conteúdo e o formato das perguntas (Alternativas ou Resposta livre). A página monta uma série de 5 exercícios curtos. Cada exercício é um programa pequeno com uma frase de contexto, aberto no Palco no modo Prever: o motor faz as perguntas de sempre, o aluno dá o palpite e depois vê a execução.
+O aluno abre `#/praticar` (pelo link "Praticar com exercícios" da tela inicial), escolhe um tema (Variáveis, Condições ou Laços), o conteúdo e o formato das perguntas (Alternativas ou Resposta livre). A página monta uma série de 5 exercícios curtos. Cada exercício é um programa pequeno com uma frase de contexto, aberto no Palco no modo Prever: o motor faz as perguntas de sempre, o aluno dá o palpite e depois vê a execução.
 
 - **Níveis pelo nome:** o aluno vê o nome do conteúdo ("Guardar e mudar valores", "Vários caminhos com elif", "Listas, saltos e paradas"), nunca um número de nível.
 - **Sem contagem:** não há pontos, placar, sequência de acertos, medalhas nem contagem de acertos na tela. A tela final diz "Por hoje é isso." e oferece "Mais 5 deste tema", "Escolher outro tema" e "Voltar ao início". Nada avança sozinho.

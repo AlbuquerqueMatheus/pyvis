@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import rastrosJson from "../testes/rastros.json";
 import { CENA_VAZIA, NADA_RESPONDIDO, pilulaDaVolta } from "../motor/cena";
@@ -9,6 +9,7 @@ import { CaixaErro } from "./CaixaErro";
 import { Controles } from "./Controles";
 import { Editor } from "./Editor";
 import { Escolha } from "./Escolha";
+import { Inicio } from "./Inicio";
 import { UsoLivre } from "./UsoLivre";
 import { pythonFalso } from "../testes/pythonFalso";
 import { MeuResumo, TITULO_ENTENDIDAS } from "./MeuResumo";
@@ -217,11 +218,14 @@ describe("Editor", () => {
 });
 
 describe("alvos de toque de 44 px (min-h-11)", () => {
-  it("as chaves de escolha e os links do cabeçalho do uso livre", () => {
+  it("os links da tela inicial", () => {
+    render(<Inicio />);
+    for (const link of screen.getAllByRole("link")) expect(link.className).toMatch(/min-h-1[12]/);
+    expect(screen.getByText("Abrir atividade de um arquivo").className).toMatch(/min-h-11/);
+  });
+
+  it("as chaves de escolha do uso livre", () => {
     render(<UsoLivre criarCanal={pythonFalso().criar} />);
-    const links = within(screen.getByRole("navigation", { name: "Outras páginas" }));
-    for (const link of links.getAllByRole("link")) expect(link.className).toMatch(/min-h-11/);
-    expect(links.getByText("Abrir atividade de um arquivo").className).toMatch(/min-h-11/);
     for (const opcao of screen.getAllByRole("radio")) expect(opcao.closest("label")!.className).toMatch(/min-h-11/);
   });
 
