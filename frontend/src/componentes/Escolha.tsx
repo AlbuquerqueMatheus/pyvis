@@ -9,12 +9,12 @@ export function Escolha<T extends string>({ legenda, opcoes, valor, aoMudar, des
   const nome = useId();
   return (
     <fieldset className="flex flex-wrap items-center gap-2" disabled={desabilitada}>
-      <legend className="float-left mr-1 font-semibold">{legenda}</legend>
-      <div className="flex flex-wrap rounded-lg border-2 border-secundaria bg-white p-0.5">
+      <legend className="float-left mr-1 text-sm font-medium text-gray-600">{legenda}</legend>
+      <div className="flex flex-wrap rounded-full border border-gray-300 bg-white p-0.5">
         {opcoes.map((opcao) => (
           <label
             key={opcao.valor}
-            className="flex min-h-11 cursor-pointer items-center gap-1 rounded-md px-3 text-sm font-semibold text-primaria has-[:checked]:bg-primaria has-[:checked]:text-white has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-destaque"
+            className="flex min-h-11 cursor-pointer items-center gap-1 rounded-full px-3.5 text-sm font-semibold text-gray-700 has-[:checked]:bg-primaria has-[:checked]:text-white has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-destaque"
           >
             <input type="radio" name={nome} value={opcao.valor} checked={valor === opcao.valor} onChange={() => aoMudar(opcao.valor)} className="sr-only" />
             {/* A escolhida também tem marca em texto, não só a cor. */}

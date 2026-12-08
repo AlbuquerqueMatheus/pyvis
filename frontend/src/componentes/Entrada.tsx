@@ -20,9 +20,9 @@ const MAXIMO = 20;
 export const AVISO = ["O professor vê suas respostas desta aula.", "Não pedimos seu nome.", "Você pode apagar tudo deste aparelho."];
 
 const botaoPrimario =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-3 text-lg font-bold text-white shadow transition hover:bg-green-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-destaque px-5 py-3 text-lg font-bold text-primaria transition hover:bg-primaria hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-50";
 const botaoSecundario =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border-2 border-gray-300 bg-white px-4 py-2 font-semibold text-gray-800 transition hover:border-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-gray-300 bg-white px-5 py-2 font-semibold text-gray-800 transition hover:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-50";
 
 /**
  * A porta da sala (spec 2.5): o aviso de 3 frases, o apelido gerado (que o
@@ -74,7 +74,7 @@ export function Entrada({ atividade, pedir, falhou, aoEntrar }: Props) {
 
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-4 p-4">
-      <section aria-labelledby={`${ids}-aviso`} className="rounded-xl bg-white p-4 shadow-sm sm:p-5">
+      <section aria-labelledby={`${ids}-aviso`} className="rounded-xl bg-white p-4 border border-linha sm:p-5">
         <h2 id={`${ids}-aviso`} className="text-xl font-bold text-primaria">
           Antes de começar
         </h2>
@@ -96,7 +96,7 @@ export function Entrada({ atividade, pedir, falhou, aoEntrar }: Props) {
         </a>
       </section>
 
-      <form onSubmit={comecar} noValidate className="flex flex-col gap-5 rounded-xl bg-white p-4 shadow-sm sm:p-5">
+      <form onSubmit={comecar} noValidate className="flex flex-col gap-5 rounded-xl bg-white p-4 border border-linha sm:p-5">
         <fieldset className="flex flex-col gap-2">
           <legend className="text-lg font-bold text-primaria">Seu apelido nesta sala</legend>
           {apelidos && escolhido ? (
@@ -109,7 +109,7 @@ export function Entrada({ atividade, pedir, falhou, aoEntrar }: Props) {
                 {apelidos.map((apelido) => (
                   <label
                     key={apelido}
-                    className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 border-gray-300 px-3 has-[:checked]:border-primaria has-[:checked]:bg-blue-50 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-destaque"
+                    className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 border-gray-200 bg-white px-3 has-[:checked]:border-primaria has-[:checked]:bg-suave has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-destaque"
                   >
                     <input type="radio" name={`${ids}-apelido`} value={apelido} checked={escolhido === apelido} onChange={() => setEscolhido(apelido)} className="sr-only" />
                     <span aria-hidden="true">{escolhido === apelido ? "●" : "○"}</span>
@@ -151,7 +151,7 @@ export function Entrada({ atividade, pedir, falhou, aoEntrar }: Props) {
             spellCheck={false}
             aria-invalid={erro ? true : undefined}
             aria-describedby={erro ? `${ids}-dica ${ids}-erro` : `${ids}-dica`}
-            className="mt-1 min-h-11 max-w-xs rounded-lg border-2 border-gray-300 px-3 font-mono text-xl uppercase tracking-widest focus-visible:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque"
+            className="mt-1 min-h-11 max-w-xs rounded-lg border border-gray-300 px-3 font-mono text-xl uppercase tracking-widest focus-visible:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque"
           />
           {erro && (
             <p id={`${ids}-erro`} role="alert" className="font-semibold text-red-800">

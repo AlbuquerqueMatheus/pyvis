@@ -16,11 +16,11 @@ type Condicao = "prever" | "assistir";
 type Props = { atividade: AtividadeLink; criarCanal?: CriarCanal };
 
 const botaoDoCabecalho =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border-2 border-white/70 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-gray-300 bg-white px-4 py-1.5 text-sm font-semibold text-gray-800 transition hover:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 const botaoSecundario =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border-2 border-gray-300 bg-white px-4 py-2 font-semibold text-gray-800 transition hover:border-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-gray-300 bg-white px-5 py-2 font-semibold text-gray-800 transition hover:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-40";
 const botaoPerigo =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg bg-red-700 px-4 py-2 font-semibold text-white transition hover:bg-red-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-red-700 px-5 py-2 font-semibold text-white transition hover:bg-red-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 
 /** O contexto comum de todos os eventos do aluno nesta atividade (o programa entra depois). */
 function contextoDaSala(sala: SalaGuardada, atividade: AtividadeLink): ContextoDoEvento {
@@ -170,7 +170,7 @@ export function PaginaDaAtividade({ atividade, criarCanal }: Props) {
   } else if (!condicao) {
     conteudo = (
       <main className="mx-auto max-w-xl p-4">
-        <p aria-live="polite" className="rounded-xl bg-white p-4 shadow-sm">
+        <p aria-live="polite" className="rounded-xl bg-white p-4 border border-linha">
           {falhaNoSorteio || motor.estado === "falhou" ? "Não deu para preparar a atividade. Recarregue a página." : "Preparando a atividade..."}
         </p>
       </main>
@@ -180,7 +180,7 @@ export function PaginaDaAtividade({ atividade, criarCanal }: Props) {
     const ultimo = indice === programas.length - 1;
     const navegacao = (
       <div className="mx-auto max-w-7xl px-4 pt-4">
-      <nav aria-label="Programas da atividade" className="flex flex-col gap-1 rounded-xl bg-white p-3 shadow-sm">
+      <nav aria-label="Programas da atividade" className="flex flex-col gap-1 rounded-xl bg-white p-3 border border-linha">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-semibold">
             Programa {indice + 1} de {programas.length}
@@ -250,7 +250,7 @@ export function PaginaDaAtividade({ atividade, criarCanal }: Props) {
       <Cabecalho estado={motor.estado} subtitulo={`Atividade ${atividade.id}`} fixo>
         {sala && !apagou && (
           <>
-            <span className="rounded-lg bg-white/15 px-2 py-1 text-sm">
+            <span className="rounded-full bg-suave px-3 py-1 text-sm">
               Você é <strong>{sala.apelido}</strong>
               <span className="max-sm:sr-only"> · sala {sala.sala}</span>
             </span>

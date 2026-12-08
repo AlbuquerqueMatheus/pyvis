@@ -279,7 +279,7 @@ describe("fora de uma sala", () => {
   it("o uso livre não guarda nada e a limpeza ao abrir tira salas vencidas", async () => {
     guardar({ v: 1, sala: "VELHA", sujeito: SUJEITO, apelido: "Panda Cinza 21", atualizado: Date.now() - VALIDADE_MS - 1000, eventos: [] });
     guardar({ v: 1, sala: "NOVA", sujeito: SUJEITO, apelido: "Panda Cinza 21", atualizado: Date.now(), eventos: [] });
-    const { usuario } = abrir("");
+    const { usuario } = abrir("#/livre");
     await screen.findByText("Python pronto!");
     expect(localStorage.getItem(PREFIXO + "VELHA")).toBeNull();
     expect(localStorage.getItem(PREFIXO + "NOVA")).not.toBeNull();
@@ -297,7 +297,7 @@ describe("fora de uma sala", () => {
     expect(Object.keys(localStorage)).toEqual([PREFIXO + "NOVA"]);
   });
 
-  it("uma atividade num arquivo abre pelo uso livre", async () => {
+  it("uma atividade num arquivo abre pela tela inicial", async () => {
     const { usuario } = abrir("");
     const conteudo = JSON.stringify({ formato: "pyvis-atividade", v: 1, link: codificarAtividade(ATIVIDADE) });
     await usuario.upload(screen.getByLabelText("Abrir atividade de um arquivo"), new File([conteudo], "atividade-aula3.json", { type: "application/json" }));

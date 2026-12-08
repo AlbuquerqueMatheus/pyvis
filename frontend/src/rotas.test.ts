@@ -3,9 +3,10 @@ import { fragmentoDePraticar, lerRota } from "./rotas";
 
 describe("rotas", () => {
   it("cada fragmento leva a uma tela", () => {
-    expect(lerRota("")).toEqual({ tela: "livre" });
-    expect(lerRota("#")).toEqual({ tela: "livre" });
-    expect(lerRota("#qualquer")).toEqual({ tela: "livre" });
+    expect(lerRota("")).toEqual({ tela: "inicio" });
+    expect(lerRota("#")).toEqual({ tela: "inicio" });
+    expect(lerRota("#qualquer")).toEqual({ tela: "inicio" });
+    expect(lerRota("#/livre")).toEqual({ tela: "livre" });
     expect(lerRota("#/criar")).toEqual({ tela: "criar" });
     expect(lerRota("#/pais")).toEqual({ tela: "pais" });
     expect(lerRota("#a=ex3&m=prever&f=alt")).toMatchObject({ tela: "atividade", fragmento: "a=ex3&m=prever&f=alt", atividade: { programas: [{ ex: "ex3" }] } });
@@ -26,7 +27,7 @@ describe("rotas", () => {
     expect(lerRota("#/praticar?n=1.0&s=12a&s=7")).toEqual({ tela: "praticar", pedido: {} });
     expect(lerRota("#/praticar?t=__proto__&n=constructor&p=toString")).toEqual({ tela: "praticar", pedido: {} });
     // Só com '?' depois do nome da tela.
-    expect(lerRota("#/praticarx")).toEqual({ tela: "livre" });
+    expect(lerRota("#/praticarx")).toEqual({ tela: "inicio" });
   });
 
   it("o fragmento da série volta igual pelo lerRota", () => {

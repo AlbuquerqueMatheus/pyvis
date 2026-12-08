@@ -7,7 +7,7 @@ const traco = { fill: "none", stroke: "currentColor", strokeWidth: 2.5, strokeLi
 
 function Moldura({ children }: { children: ReactNode }) {
   return (
-    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-blue-50 text-primaria" aria-hidden="true">
+    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-suave text-primaria" aria-hidden="true">
       <svg viewBox="0 0 48 48" width="40" height="40">
         {children}
       </svg>

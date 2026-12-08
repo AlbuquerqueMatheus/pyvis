@@ -1,15 +1,83 @@
 @import "tailwindcss";
+/* As fontes vêm do próprio site (nada de Google Fonts): nenhum dado do aluno sai para terceiros. */
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/bricolage-grotesque";
 
+/*
+ * O visual do PyVis: fundo de papel, tinta quase preta, cinzas quentes e UMA cor
+ * de destaque (laranja). O laranja marca onde o Python está agora (a linha que
+ * roda, a variável que muda) e a ação principal de cada tela. Verde e vermelho
+ * aparecem só como resposta (acertou, deu erro), sempre com texto junto.
+ */
 @theme {
-  --color-primaria: #1e3a5f;
-  --color-secundaria: #4a6fa5;
-  --color-destaque: #f6ad55;
-  --color-fundo: #f7fafc;
-  --font-mono: "Fira Code", ui-monospace, monospace;
+  --color-primaria: #16171b; /* tinta: títulos, texto forte, botões escuros */
+  --color-secundaria: #5c5a54; /* bordas fortes e textos de apoio */
+  --color-destaque: #f2541b; /* a única cor de destaque */
+  --color-destaque-escuro: #c8430f;
+  --color-destaque-claro: #fde6dc;
+  --color-fundo: #f7f6f2; /* papel */
+  --color-suave: #efede7; /* superfícies neutras */
+  --color-linha: #e6e3dc; /* bordas finas dos cartões */
+
+  /* Cinzas quentes no lugar dos cinzas azulados padrão. */
+  --color-gray-50: #faf9f6;
+  --color-gray-100: #f2f0eb;
+  --color-gray-200: #e6e3dc;
+  --color-gray-300: #d2cec5;
+  --color-gray-400: #a9a59c;
+  --color-gray-500: #716e67;
+  --color-gray-600: #5c5a54;
+  --color-gray-700: #45433f;
+  --color-gray-800: #2e2d2a;
+  --color-gray-900: #1c1c1a;
+  --color-gray-950: #121211;
+
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 }
 
 body {
-  @apply bg-fundo text-gray-800 antialiased;
+  @apply bg-fundo font-sans text-gray-800 antialiased;
+}
+
+/* Na camada base: uma classe no próprio título (font-sans, tracking-wider) ainda vence. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* A ilustração isométrica (IlustracaoIsometrica.tsx): cada face tem um tom, a luz vem de cima. */
+.ilustracao-iso {
+  --iso-tinta: var(--color-primaria);
+}
+.iso-chao-topo { fill: #ebe8e1; }
+.iso-chao-esq { fill: #dedad1; }
+.iso-chao-dir { fill: #d2cdc3; }
+.iso-branco-topo { fill: #ffffff; }
+.iso-branco-esq { fill: #edeae4; }
+.iso-branco-dir { fill: #dcd8cf; }
+.iso-destaque-topo { fill: #f7845c; }
+.iso-destaque-esq { fill: var(--color-destaque); }
+.iso-destaque-dir { fill: var(--color-destaque-escuro); }
+.iso-faixa { fill: var(--color-destaque-claro); }
+.iso-faixa-borda { fill: var(--color-destaque); }
+.iso-sombra { fill: var(--color-destaque-escuro); opacity: 0.35; }
+.iso-num { font: 500 12px var(--font-mono); fill: var(--color-gray-400); }
+.iso-cod { font: 600 13px var(--font-mono); fill: var(--iso-tinta); }
+.iso-str { fill: var(--color-gray-500); }
+.iso-ligacao { stroke: var(--color-destaque); stroke-width: 2; stroke-dasharray: 4 5; stroke-linecap: round; }
+.iso-rotulo { font: 700 15px var(--font-mono); fill: var(--iso-tinta); }
+.iso-valor { font: 700 15px var(--font-mono); fill: var(--iso-tinta); }
+.iso-pergunta { font: 800 26px var(--font-display); fill: var(--color-destaque); }
+.iso-flutua { animation: iso-flutuar 3.2s ease-in-out infinite; }
+@keyframes iso-flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
 /* Quem pediu menos movimento no aparelho também não vê transições de CSS. */
@@ -25,8 +93,8 @@ body {
 
 /* Linha que o Python vai executar no passo atual */
 .cm-linha-atual {
-  background-color: rgb(246 173 85 / 0.45);
-  box-shadow: inset 4px 0 0 #c05621;
+  background-color: var(--color-destaque-claro);
+  box-shadow: inset 4px 0 0 var(--color-destaque);
 }
 .cm-linha-erro {
   background-color: rgb(254 178 178 / 0.7);
@@ -35,8 +103,8 @@ body {
 
 /* Ramo que a decisão não tomou: esmaecido, com ícone na margem e a etiqueta 'pulado' */
 .cm-linha-pulada {
-  color: #8a94a6;
-  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(160 174 192 / 0.18) 6px 8px);
+  color: #8f8b83;
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(169 165 156 / 0.18) 6px 8px);
 }
 /* O código pulado fica todo cinza (as cores do Python somem), mas a etiqueta continua legível. */
 .cm-linha-pulada span {
@@ -44,33 +112,33 @@ body {
 }
 .cm-linha-pulada .cm-rotulo-pulado {
   margin-left: 0.75em;
-  border: 1px dashed #4a5568;
+  border: 1px dashed var(--color-gray-600);
   border-radius: 0.375rem;
   padding: 0 0.4em;
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: 0.8em;
-  color: #2d3748;
+  color: var(--color-gray-800);
   background: #fff;
 }
 /* No celular (aba Passos), as linhas puladas viram uma linha só: 'pulado: linhas 4 e 5'. */
 .trecho-pulado {
-  color: #2d3748;
-  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(160 174 192 / 0.25) 6px 8px);
-  border: 1px dashed #4a5568;
+  color: var(--color-gray-800);
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(169 165 156 / 0.25) 6px 8px);
+  border: 1px dashed var(--color-gray-600);
 }
 .cm-margem-pulado .cm-gutterElement {
   min-width: 1.2em;
   padding: 0 0.15em;
   text-align: center;
-  color: #4a5568;
+  color: var(--color-gray-600);
 }
 
 /* Balão da decisão: '7 >= 6 → Verdadeiro' */
 .cm-balao {
   margin-left: 0.75em;
-  border: 2px solid var(--color-secundaria);
+  border: 1.5px solid var(--color-gray-300);
   border-radius: 0.5rem;
-  background: #ebf4ff;
+  background: var(--color-suave);
   padding: 0.05em 0.5em;
   font-size: 0.9em;
   color: var(--color-primaria);
@@ -88,8 +156,8 @@ body {
 .cm-nao-calculado span {
   text-decoration: line-through;
   text-decoration-style: wavy;
-  text-decoration-color: #718096;
-  color: #718096;
+  text-decoration-color: var(--color-gray-500);
+  color: var(--color-gray-500);
 }
 
 /* O editor não corta o balão de palpite: o arredondado fica na área que rola. */

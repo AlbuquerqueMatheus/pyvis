@@ -73,12 +73,9 @@ afterEach(() => {
 });
 
 describe("área Praticar", () => {
-  it("o uso livre leva ao Praticar pelo primeiro link do menu", async () => {
+  it("a tela inicial leva ao Praticar", async () => {
     abrir("");
-    const menu = screen.getByRole("navigation", { name: "Outras páginas" });
-    const primeiro = within(menu).getAllByRole("link")[0];
-    expect(primeiro).toHaveTextContent("Praticar");
-    expect(primeiro).toHaveAttribute("href", "#/praticar");
+    expect(screen.getByRole("link", { name: /Praticar com exercícios/ })).toHaveAttribute("href", "#/praticar");
   });
 
   it("escolher tema, o que praticar e o formato abre a série no Prever, com o foco no título", async () => {

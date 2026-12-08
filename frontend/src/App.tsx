@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { MotionConfig } from "motion/react";
 import { Cabecalho } from "./componentes/Cabecalho";
 import { CriarAtividade } from "./componentes/CriarAtividade";
+import { Inicio } from "./componentes/Inicio";
 import { PaginaDaAtividade } from "./componentes/PaginaDaAtividade";
 import { PaginaDosPais } from "./componentes/PaginaDosPais";
 import { Praticar } from "./componentes/Praticar";
@@ -13,7 +14,8 @@ import { limparVencidas } from "./sala/armazenamento";
 type Props = { criarCanal?: CriarCanal };
 
 const TITULOS: Record<Rota["tela"], string> = {
-  livre: "PyVis",
+  inicio: "PyVis",
+  livre: "Programar · PyVis",
   criar: "Criar atividade · PyVis",
   pais: "Para pais e responsáveis · PyVis",
   praticar: "Praticar · PyVis",
@@ -26,14 +28,14 @@ function LinkInvalido({ motivo }: { motivo: string }) {
     <div className="min-h-screen">
       <Cabecalho linkParaInicio />
       <main className="mx-auto max-w-xl p-4">
-        <div role="alert" className="rounded-xl border-2 border-red-300 bg-red-50 p-4">
+        <div role="alert" className="mt-6 rounded-xl border border-red-300 bg-red-50 p-4">
           <p className="text-lg font-bold text-red-800">Este link de atividade não abriu.</p>
           <p className="mt-1">Peça um link novo ao professor.</p>
           <p className="mt-3 text-sm text-gray-700">Para o professor: {motivo}.</p>
         </div>
         <a
           href="#"
-          className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-primaria px-4 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque"
+          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primaria px-5 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque"
         >
           Ir para o PyVis
         </a>
@@ -44,8 +46,8 @@ function LinkInvalido({ motivo }: { motivo: string }) {
 
 /**
  * O PyVis inteiro: a tela vem do fragmento da URL (rotas.ts). O uso livre, a
- * área Praticar e a atividade carregam o Python; a tela do professor e a dos
- * pais não rodam código.
+ * área Praticar e a atividade carregam o Python; a tela inicial, a do professor
+ * e a dos pais não rodam código.
  */
 export default function App({ criarCanal }: Props = {}) {
   const { rota, navegacao } = useRota();
@@ -61,6 +63,7 @@ export default function App({ criarCanal }: Props = {}) {
 
   return (
     <MotionConfig reducedMotion="user">
+      {rota.tela === "inicio" && <Inicio />}
       {rota.tela === "livre" && <UsoLivre criarCanal={criarCanal} />}
       {rota.tela === "criar" && <CriarAtividade />}
       {rota.tela === "pais" && <PaginaDosPais />}

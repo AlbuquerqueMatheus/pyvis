@@ -27,7 +27,7 @@ export function Narracao({ passo, revelacao, movimento }: Props) {
 
   if (!curta) return null;
   return (
-    <section aria-label="Narrador" className="rounded-xl border-l-4 border-secundaria bg-white p-3 shadow-sm">
+    <section aria-label="Narrador" className="rounded-xl border border-l-4 border-linha border-l-destaque bg-white p-3">
       <p className="text-lg leading-snug">{curta}</p>
       {longa && longa !== curta && (
         <>

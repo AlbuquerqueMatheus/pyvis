@@ -16,6 +16,7 @@ import {
   type TooltipView,
 } from "@codemirror/view";
 import type { Balao, CenaDoEditor } from "../motor/cena";
+import { TEMA_DO_EDITOR } from "./temaDoEditor";
 
 type Props = {
   codigo: string;
@@ -204,6 +205,7 @@ const margemDoPasso = gutter({
 // Os tooltips ficam dentro do editor, em posição absoluta: rolam junto com a página.
 const EXTENSOES = [
   python(),
+  TEMA_DO_EDITOR,
   EditorView.lineWrapping,
   EditorView.contentAttributes.of({ "aria-label": "Seu código Python" }),
   campoDoPasso,
@@ -303,7 +305,7 @@ export function Editor({ codigo, aoMudar, cena, linhaDoBalao = null, balao, some
   }, [linhaAtual, fimAtual]);
 
   return (
-    <div className="editor-pyvis rounded-xl border border-gray-300 bg-white text-base">
+    <div className="editor-pyvis rounded-xl border border-linha bg-white text-base">
       <CodeMirror
         value={codigo}
         onChange={mudou}

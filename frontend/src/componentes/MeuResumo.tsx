@@ -17,9 +17,9 @@ export const TITULO_ENTENDIDAS = "Ideias que você já entendeu";
 export const TITULO_REVISAR = "Ideias para revisar";
 
 const botaoPrimario =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-3 text-lg font-bold text-white shadow transition hover:bg-green-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-destaque px-5 py-3 text-lg font-bold text-primaria transition hover:bg-primaria hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-50";
 const botaoSecundario =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border-2 border-gray-300 bg-white px-4 py-2 font-semibold text-gray-800 transition hover:border-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-gray-300 bg-white px-5 py-2 font-semibold text-gray-800 transition hover:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-50";
 
 /** Na reserva de um evento estragado no aparelho, a entrega leva só os que o motor aceita. */
 async function soValidos(pedir: Motor["pedir"], eventos: Evento[]): Promise<Evento[]> {

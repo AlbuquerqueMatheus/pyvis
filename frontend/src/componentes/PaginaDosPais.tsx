@@ -5,9 +5,9 @@ import { Cabecalho } from "./Cabecalho";
 const DIAS_DE_VALIDADE = Math.round(VALIDADE_MS / (24 * 60 * 60 * 1000));
 
 const botaoPerigo =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg bg-red-700 px-4 py-2 font-semibold text-white transition hover:bg-red-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-red-700 px-5 py-2 font-semibold text-white transition hover:bg-red-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 const botaoSecundario =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border-2 border-gray-300 bg-white px-4 py-2 font-semibold text-gray-800 transition hover:border-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-gray-300 bg-white px-5 py-2 font-semibold text-gray-800 transition hover:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 
 function data(ms: number) {
   return new Date(ms).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
@@ -15,7 +15,7 @@ function data(ms: number) {
 
 function Secao({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className="rounded-xl bg-white p-4 shadow-sm">
+    <section className="rounded-xl bg-white p-4 border border-linha">
       <h2 className="text-lg font-bold text-primaria">{titulo}</h2>
       <div className="mt-2 flex flex-col gap-2 text-gray-800">{children}</div>
     </section>

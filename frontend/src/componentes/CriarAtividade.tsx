@@ -39,13 +39,13 @@ const FORMATOS: Opcao<Formato>[] = [
 ];
 
 const botaoPrimario =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg bg-primaria px-4 py-2 font-semibold text-white transition hover:bg-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-primaria px-5 py-2 font-semibold text-white transition hover:bg-gray-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-40";
 const botaoSecundario =
-  "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border-2 border-gray-300 bg-white px-4 py-2 font-semibold text-gray-800 transition hover:border-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center gap-1 rounded-full border border-gray-300 bg-white px-5 py-2 font-semibold text-gray-800 transition hover:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-40";
 const botaoPequeno =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-2 font-semibold text-gray-800 transition hover:border-secundaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-30";
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-gray-300 bg-white px-2 font-semibold text-gray-800 transition hover:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque disabled:opacity-30";
 const campoDeTexto =
-  "min-h-11 rounded-lg border-2 border-gray-300 px-3 py-1.5 focus-visible:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
+  "min-h-11 rounded-lg border border-gray-300 px-3 py-1.5 focus-visible:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque";
 
 function linhas(texto: string): string[] {
   return texto
@@ -112,7 +112,7 @@ export function montarAtividade(rascunho: Rascunho): { atividade: AtividadeLink 
 function Secao({ numero, titulo, children }: { numero: number; titulo: string; children: ReactNode }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm">
+    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-xl bg-white p-4 border border-linha">
       <h2 id={id} className="text-lg font-bold text-primaria">
         <span aria-hidden="true" className="mr-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-primaria text-sm text-white">
           {numero}
@@ -250,7 +250,7 @@ export function CriarAtividade() {
                         value={programa.entradas}
                         onChange={(e) => mudar(programa.chave, { entradas: e.target.value })}
                         rows={2}
-                        className="rounded-lg border-2 border-gray-300 p-2 font-mono focus-visible:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque"
+                        className="rounded-lg border border-gray-300 p-2 font-mono focus-visible:border-primaria focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destaque"
                       />
                     </label>
                   )}
@@ -375,7 +375,7 @@ export function CriarAtividade() {
                 value={link}
                 rows={3}
                 onFocus={(e) => e.currentTarget.select()}
-                className="w-full break-all rounded-lg border-2 border-gray-300 bg-gray-50 p-2 font-mono text-sm"
+                className="w-full break-all rounded-lg border border-gray-300 bg-gray-50 p-2 font-mono text-sm"
               />
               <div className="flex flex-wrap items-center gap-2">
                 <button type="button" className={botaoPrimario} onClick={copiar}>
@@ -391,7 +391,7 @@ export function CriarAtividade() {
                 {copia === "falhou" && <span className="text-red-800">Não deu para copiar sozinho. O link está selecionado: copie com Ctrl+C.</span>}
               </p>
               {longo && (
-                <div className="flex flex-col gap-2 rounded-lg border-2 border-destaque bg-orange-50 p-3">
+                <div className="flex flex-col gap-2 rounded-lg border-2 border-destaque bg-destaque-claro p-3">
                   <p className="font-semibold">
                     <span aria-hidden="true">⚠ </span>O link é longo e pode não caber no chat do Meet.
                   </p>
@@ -401,7 +401,7 @@ export function CriarAtividade() {
                   </button>
                 </div>
               )}
-              <p className="rounded-lg bg-blue-50 p-3">
+              <p className="rounded-lg bg-suave p-3">
                 Na aula, mande o link e fale o código da sala: <strong className="font-mono text-lg tracking-widest">{atividade.sala}</strong>
               </p>
             </>
